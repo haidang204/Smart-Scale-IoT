@@ -1,0 +1,4 @@
+# Optional Windows readiness checks (QR image download/decoding only).
+# These are not dependencies of the live API or payment processing.
+Pillow==13.0.0
+zxing-cpp==3.2.0.post1

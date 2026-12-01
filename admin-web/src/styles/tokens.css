@@ -1,0 +1,29 @@
+/* Design tokens: Olive · Lemon · Mist */
+:root {
+  --olive: #86B02F;
+  --olive-700: #4F7A14;
+  --olive-800: #46700F;
+  --olive-900: #2F4A12;
+  --olive-50: #EEF4E2;
+  --olive-100: #DCE8C4;
+  --lemon: #FFD43B;
+  --lemon-50: #FFF6D6;
+  --lemon-100: #FFEB9C;
+  --mist: #F7F7F3;
+  --ink: #23281A;
+  --stone: #5F6457;
+  --white: #FFFFFF;
+  --line: #E7E8E0;
+  --track: #ECEDE6;
+  --danger: #B3261E;
+  --danger-50: #F6DEDA;
+
+  --r-sm: 14px;
+  --r-md: 18px;
+  --r-lg: 28px;
+
+  --font-body: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+  --font-display: "Climate Crisis", "Be Vietnam Pro", sans-serif;
+  --shadow-card: 0 1px 2px rgba(35, 40, 26, .04);
+  --ring: 0 0 0 3px rgba(134, 176, 47, .2);
+}

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cân thông minh</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/connection.css">
+    <script src="/app.js" defer></script>
+    <script src="/connection.js" defer></script>
+  </head>
+  <body>
+    <main class="screen">
+      <header class="top-bar">
+        <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16 3v25M7 28h18M4 9h24M8 9l-5 12h10L8 9zm16 0l-5 12h10L24 9z"/></svg></span><div><strong>Smart Scale</strong><p>Cân bán hàng thông minh</p></div></div>
+        <div class="header-actions"><span id="connection-status" class="connection-status">Sẵn sàng</span><span id="catalog-sync-status" class="catalog-sync-status">Danh mục đang kết nối</span>
+          <button id="server-settings-open" type="button" class="icon-button" aria-label="Cài đặt kết nối máy chủ">⚙</button>
+          <button id="notification-bell" class="icon-button" aria-label="Thông báo" aria-expanded="false" aria-controls="notification-panel"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span id="notification-badge" hidden>0</span></button>
+        </div>
+      </header>
+      <div class="content">
+        <section class="cart-panel" aria-labelledby="cart-title">
+          <div class="panel-heading">
+            <h2 id="cart-title">Giỏ hàng của bạn</h2>
+            <span id="item-count" class="item-count">0 sản phẩm</span>
+          </div>
+
+          <div id="cart-empty" class="cart-empty">Giỏ hàng đang trống.<br>Đặt sản phẩm lên cân để bắt đầu.</div>
+          <p id="cart-warning" class="cart-warning" role="status" hidden></p>
+          <div id="cart-items" class="cart-items" aria-live="polite"></div>
+      <footer class="bottom-bar">
+        <div><div class="bottom-label">TỔNG CỘNG</div><div id="grand-total" class="grand-total">0 ₫</div></div>
+        <div>Tổng khối lượng: <strong id="total-weight">0 g</strong></div>
+        <button id="cancel-session" class="cancel-button" type="button">Hủy giỏ hàng</button>
+        <button id="complete-button" class="complete-button" type="button" disabled>Thanh toán</button>
+      </footer>
+        </section>
+
+        <section class="detail-panel" aria-labelledby="detail-title">
+          <div class="scale-metrics"><div><div id="weight-label" class="metric-label">KHỐI LƯỢNG ĐANG CÂN</div><div id="top-weight" class="metric-value">—</div></div></div><div class="panel-heading"><h2 id="detail-title">Sản phẩm đang cân</h2></div>
+          <div id="idle" class="view">
+            <div class="message-block">
+              <div class="message-icon" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16 3v25M7 28h18M4 9h24M8 9l-5 12h10L8 9zm16 0l-5 12h10L24 9z"/></svg></div>
+              <h1>Đặt sản phẩm lên cân</h1>
+              <p>Hệ thống sẽ tự động nhận diện<br>và tính giá sản phẩm.</p>
+            </div>
+          </div>
+          <div id="weighing" class="view" role="status" hidden>
+            <div class="message-block"><div class="spinner" aria-hidden="true"></div><h1>Đang cân</h1><p>Vui lòng không chạm vào sản phẩm.</p></div>
+          </div>
+          <div id="recognizing" class="view" role="status" hidden>
+            <div class="message-block"><div class="spinner" aria-hidden="true"></div><h1>Đang nhận diện sản phẩm</h1><p>Vui lòng chờ trong giây lát.</p></div>
+          </div>
+          <div id="result" class="view" hidden>
+            <div class="product-detail">
+              <div class="product-visual">
+                <img id="product-image" alt="" hidden>
+                <div id="image-placeholder" class="image-placeholder">Chưa có ảnh minh họa</div>
+              </div>
+              <div class="product-info">
+                <div class="success-label">Đã thêm vào giỏ</div><p class="removal-hint">Nhấc sản phẩm ra trước lượt cân tiếp theo.</p>
+                <h1 id="product-name"></h1>
+                <div class="detail-row"><span>Tổng khối lượng loại này</span><strong id="product-weight"></strong></div>
+                <div class="detail-row"><span>Đơn giá</span><strong id="unit-price"></strong></div>
+                <div class="detail-row detail-total"><span>Tổng tiền loại này</span><strong id="product-total"></strong></div>
+              </div>
+            </div>
+          </div>
+          <div id="preview" class="view" hidden>
+            <div class="message-block">
+              <div id="preview-image" class="selection-image"></div>
+              <h1 id="preview-name"></h1><p id="preview-hint"></p>
+              <div class="preview-weight-row">Khối lượng <strong id="preview-weight"></strong></div>
+              <p id="preview-price"></p>
+              <div class="preview-amount"><span id="preview-amount-label">Tiền thêm vào giỏ</span><strong id="preview-total"></strong></div>
+              <p id="preview-amount-note" class="amount-note" hidden></p>
+              <p id="preview-not-added" class="inline-notice">Sản phẩm này chưa được thêm vào giỏ.</p>
+              <div class="choice-actions"><button id="confirm-product" class="confirm-button" type="button">THÊM VÀO GIỎ</button><button id="choose-again" class="cancel-button" type="button">Chọn từ danh sách</button></div>
+            </div>
+          </div>
+          <div id="select_product" class="view" hidden>
+            <div class="selection-panel"><h1 id="selection-title">Chọn đúng loại sản phẩm</h1><button id="select-open-catalog" class="cancel-button" type="button">Chọn từ danh sách</button><div id="selection-list" class="selection-list"></div></div>
+          </div>
+          <div id="low_confidence" class="view" hidden>
+            <div class="selection-panel"><h1>Vui lòng chọn đúng sản phẩm</h1><p id="low-prediction"></p><p id="low-guidance">Vui lòng kiểm tra sản phẩm hoặc thử lại.</p><div class="choice-actions"><button id="retry-button" class="cancel-button" type="button">THỬ LẠI</button><button id="low-open-catalog" class="confirm-button" type="button">Chọn từ danh sách</button></div></div>
+          </div>
+          <div id="manual_catalog" class="view" hidden>
+            <div class="selection-panel"><h1>Danh sách sản phẩm</h1><input id="catalog-search" class="catalog-search" type="search" placeholder="Tìm sản phẩm..." aria-label="Tìm sản phẩm theo tên"><div id="manual-catalog-list" class="selection-list"></div></div>
+          </div>
+          <div id="multi_class" class="view" hidden><div class="message-block"><div class="error-icon" aria-hidden="true">!</div><h1>Vui lòng cân riêng từng loại</h1><p>Vui lòng tách riêng từng loại và cân lại.</p></div></div>
+          <div id="uncertain_mixture" class="view" hidden><div class="message-block"><div class="error-icon" aria-hidden="true">!</div><h1>Vui lòng kiểm tra sản phẩm trên cân</h1><p>Nếu có nhiều loại, hãy tách riêng và cân lại. Nếu chỉ có một loại, chọn từ danh sách.</p><button id="uncertain-open-catalog" class="confirm-button" type="button" disabled>Chọn từ danh sách</button></div></div>
+          <div id="submitting" class="view" hidden><div class="message-block"><div class="spinner"></div><h1>Đang tính giá...</h1></div></div>
+          <div id="error" class="view" hidden>
+            <div class="message-block"><div class="error-icon" aria-hidden="true">!</div><h1 id="error-message"></h1><p id="error-hint"></p></div>
+          </div>
+          <div id="thank_you" class="view" hidden>
+            <div class="message-block"><div class="thanks-icon" aria-hidden="true">✓</div><h1>Giỏ hàng đã được lưu</h1><p>Lấy sản phẩm ra để bắt đầu lượt cân tiếp theo.</p></div>
+          </div>
+        </section>
+      </div>
+
+
+      <p id="action-message" role="alert"></p>
+
+
+    </main>
+
+    <aside id="notification-panel" class="notification-panel" aria-label="Trung tâm thông báo" hidden>
+      <div class="notification-heading"><div><h2>Thông báo</h2><small>Thông báo đơn hàng</small></div><button id="notification-close" class="icon-button" aria-label="Đóng thông báo">×</button></div>
+      <button id="notification-read" class="read-button">Đánh dấu đã đọc</button>
+      <div id="notification-list" class="notification-list"></div>
+      <div class="notification-pages"><button id="notification-prev">Trang trước</button><span id="notification-page">1</span><button id="notification-next">Trang sau</button></div>
+    </aside>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <div id="single-type-dialog" class="dialog-backdrop" hidden>
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="single-type-title">
+        <h2 id="single-type-title">Trên cân chỉ có một loại sản phẩm?</h2>
+        <p>Chỉ xác nhận nếu toàn bộ vật trên cân là cùng một loại. Nếu có nhiều loại khác nhau, hãy tách riêng và cân lại.</p>
+        <div class="dialog-actions"><button id="single-type-cancel" class="cancel-button" type="button">Quay lại</button><button id="single-type-confirm" class="confirm-button" type="button">Xác nhận chỉ một loại</button></div>
+      </div>
+    </div>
+    <div id="complete-dialog" class="dialog-backdrop" hidden>
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-total">
+        <h2 id="dialog-title">Chọn phương thức thanh toán</h2>
+        <p id="dialog-summary"></p><strong id="dialog-total" class="grand-total"></strong>
+        <p id="checkout-guidance">Kiểm tra đã thêm đủ sản phẩm vào giỏ trước khi tiếp tục.</p><p id="dialog-limit" class="inline-notice" hidden>Với số tiền dưới 2.000 ₫, bạn nên chọn tiền mặt. Số tiền thanh toán không thay đổi.</p>
+        <div class="method-cards">
+          <button id="cash-button" class="method-card" type="button"><svg viewBox="0 0 32 32" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="8" width="26" height="17" rx="3"/><circle cx="16" cy="16.5" r="4"/><path d="M7 12h2m14 9h2"/></svg><strong>Tiền mặt</strong><span>Thanh toán cho nhân viên</span></button>
+          <button id="confirm-button" class="method-card" type="button"><svg viewBox="0 0 32 32" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3h10v10H3zM19 3h10v10H19zM3 19h10v10H3zM19 19h4v4h6v6h-10zM29 19v3M19 29v-3"/></svg><strong class="method-title">Chuyển khoản QR</strong><span>Quét mã bằng ứng dụng ngân hàng</span></button>
+        </div>
+        <div class="dialog-actions"><button id="cancel-button" class="cancel-button" type="button">Quay lại giỏ hàng</button></div>
+      </div>
+    </div>
+    <section id="payment-screen" class="payment-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="payment-title">
+      <div class="payment-card">
+        <div class="panel-heading"><h1 id="payment-title">Thanh toán</h1><button id="payment-back" class="cancel-button">Đổi phương thức</button></div>
+        <div id="payment-symbol" class="status-symbol" aria-hidden="true"></div><p id="payment-summary"></p><strong id="payment-total" class="grand-total"></strong>
+        <dl id="payment-receipt" class="receipt-details" hidden>
+          <div><dt>Mã đơn</dt><dd id="receipt-code"></dd></div>
+          <div><dt>Phương thức</dt><dd id="receipt-method"></dd></div>
+          <div><dt>Số loại sản phẩm</dt><dd id="receipt-count"></dd></div>
+        </dl><p id="payment-thanks" hidden>Cảm ơn bạn đã mua hàng!</p>
+        <p id="payment-status" role="status" aria-live="polite"></p>
+        <p id="payment-error" role="alert"></p>
+        <div id="payment-methods" class="choice-actions" hidden>
+          <button id="payment-select-cash" class="confirm-button">Tiền mặt</button>
+          <button id="payment-select-qr" class="confirm-button">Chuyển khoản QR</button>
+        </div>
+        <p id="payment-bank" hidden>Ngân hàng VietinBank · Mã thanh toán: <strong id="payment-code"></strong></p>
+        <div id="payment-qr" hidden>
+          <img id="payment-qr-image" alt="Mã QR thanh toán" width="330" height="330" referrerpolicy="no-referrer">
+          <p id="payment-image-error" hidden>Không tải được ảnh QR. Vui lòng tải lại cùng mã.</p>
+          <button id="payment-reload-image" class="cancel-button">Tải lại ảnh QR</button>
+          <p id="payment-countdown"></p>
+        </div>
+        <p id="payment-warning">Mã QR cũ vẫn có thể nhận tiền tại ngân hàng sau khi hủy hoặc hết hạn. Nếu đã chuyển tiền, vui lòng không chuyển lại và liên hệ nhân viên để được hỗ trợ.</p>
+        <div class="choice-actions payment-actions">
+          <button id="payment-confirm-cash" class="confirm-button" hidden>Dành cho nhân viên: Xác nhận đã nhận đủ tiền</button>
+          <button id="payment-cancel-qr" class="cancel-button" hidden>Hủy QR</button>
+          <button id="payment-recreate" class="confirm-button" hidden>Tạo QR mới</button>
+          <button id="payment-to-cash" class="cancel-button" hidden>Chọn tiền mặt</button>
+          <button id="payment-refresh" class="cancel-button" hidden>Kiểm tra trạng thái lại</button>
+          <button id="payment-new" class="confirm-button" hidden>Bắt đầu đơn hàng mới</button>
+        </div>
+      </div>
+    </section>
+    <div id="confirm-action-dialog" class="dialog-backdrop" hidden>
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="confirm-action-title" aria-describedby="confirm-action-message">
+        <h2 id="confirm-action-title">Xác nhận thao tác</h2><p id="confirm-action-message"></p>
+        <div class="dialog-actions"><button id="confirm-action-cancel" class="cancel-button">Quay lại</button><button id="confirm-action-accept" class="confirm-button">Xác nhận</button></div>
+      </div>
+    </div>
+    <aside id="cash-outbox-status" class="cash-outbox-status" role="status" hidden></aside>
+    <dialog id="server-settings" aria-labelledby="server-settings-title">
+      <h2 id="server-settings-title">Cài đặt kết nối máy chủ</h2>
+      <form id="server-unlock"><label>Mật khẩu operator
+        <input id="server-password" type="password" maxlength="128" autocomplete="off"></label>
+        <button id="server-unlock-button" type="submit">Mở khóa</button></form>
+      <section id="server-controls" hidden>
+        <p>Backend đang dùng: <strong id="server-current">—</strong></p>
+        <p>Cấu hình tốt trước: <span id="server-lkg">—</span></p>
+        <p id="server-pending"></p>
+        <label>Chế độ<select id="server-mode"><option value="AUTO">Tự động (đề xuất địa chỉ)</option><option value="MANUAL">Thủ công</option></select></label>
+        <div class="server-address"><label>IPv4 Backend<input id="server-ip" inputmode="decimal" placeholder="Ví dụ: 192.168.137.1" maxlength="15"></label>
+          <label>Port<input id="server-port" inputmode="numeric" value="8000" maxlength="5"></label></div>
+        <button id="server-check" type="button">Kiểm tra kết nối</button>
+        <div id="server-candidates"></div>
+        <p class="server-warning">Health OK chỉ chứng minh kết nối. Kiểm tra trực tiếp trên laptop hoặc kênh tin cậy: đây phải là cùng Backend và database V2.0 đã dùng, không phải máy chủ khác.</p>
+        <label class="server-attestation"><input id="server-same-backend" type="checkbox">Tôi đã xác minh đúng cùng Backend qua kênh tin cậy.</label>
+        <div class="server-buttons"><button id="server-save" type="button" disabled>Lưu cấu hình</button>
+          <button id="server-use-lkg" type="button">Nhập lại cấu hình cũ</button>
+          <button id="server-cancel-pending" type="button" hidden>Hủy yêu cầu đã lưu</button>
+          <button id="server-repair" type="button" hidden>Khôi phục file cấu hình tốt</button></div>
+        <p>Lưu không đổi URL đang chạy. Operator kiểm tra giao dịch, dừng an toàn rồi mở lại Main trong 10 phút; hệ thống kiểm tra lại trước khi áp dụng.</p>
+      </section>
+      <p id="server-message" role="status" aria-live="polite"></p>
+      <button id="server-close" type="button">Hủy / Đóng và khóa</button>
+    </dialog>
+  </body>
+</html>

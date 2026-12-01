@@ -1,0 +1,8 @@
+# Historical worker versions; availability on target ARM64/Python must be verified.
+ultralytics==8.4.164
+ncnn==1.0.20260526
+numpy==2.2.6
+torch==2.14.0+cpu
+torchvision==0.29.0+cpu
+opencv-python==5.0.0.93
+PyYAML==6.0.2

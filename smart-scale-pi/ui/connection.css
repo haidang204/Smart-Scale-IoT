@@ -1,0 +1,15 @@
+#server-settings { width: min(760px, 94vw); max-height: 92vh; box-sizing: border-box; overflow-y: auto; border: 1px solid #dce4dc; border-radius: 18px; padding: 24px; color: #173a2a; background: #f8fbf8; font: 18px system-ui, sans-serif; }
+#server-settings::backdrop { background: #102c25b3; }
+#server-settings label { display: flex; flex-direction: column; gap: 7px; margin: 12px 0; }
+#server-settings input:not([type=checkbox]), #server-settings select { box-sizing: border-box; width: 100%; min-height: 48px; font: inherit; padding: 10px; border: 1px solid #81998b; border-radius: 9px; background: white; color: #173a2a; }
+#server-settings button { min-height: 48px; border: 1px solid #658e77; border-radius: 10px; background: white; color: #173a2a; font: inherit; padding: 10px 16px; margin: 5px 4px 5px 0; touch-action: manipulation; }
+#server-settings button:disabled { opacity: .45; }
+#server-settings #server-save, #server-unlock button { background: #166746; color: white; }
+#server-settings .server-address { display: grid; grid-template-columns: 3fr 1fr; gap: 16px; }
+#server-settings .server-attestation { display: flex; flex-direction: row; align-items: center; gap: 14px; }
+#server-settings input[type=checkbox] { width: 28px; height: 28px; flex-shrink: 0; }
+#server-settings .server-warning { background: #fff1d3; padding: 12px; border-radius: 9px; color: #66430b; }
+#server-message { white-space: pre-wrap; font-weight: 600; }
+#server-current, #server-lkg { overflow-wrap: anywhere; }
+#server-settings [hidden] { display: none !important; }
+#server-settings-open { min-width: 48px; min-height: 48px; font-size: 25px; }

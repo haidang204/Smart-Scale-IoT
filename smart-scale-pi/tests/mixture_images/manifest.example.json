@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "dataset_status": "TEMPLATE_ONLY_NO_REAL_MIXTURE_IMAGES_CAPTURED",
+  "calibration": {
+    "background": "captures/empty-tray.jpg",
+    "roi": [0.15, 0.15, 0.85, 0.85]
+  },
+  "products": [
+    {
+      "product_code": "toi_phan_rang",
+      "name": "Tỏi Phan Rang",
+      "ai_label": null,
+      "confirmed_images": ["captures/enrollment/a-01.jpg"]
+    },
+    {
+      "product_code": "ot_moi",
+      "name": "Ớt mới",
+      "ai_label": null,
+      "confirmed_images": ["captures/enrollment/b-01.jpg"]
+    }
+  ],
+  "cases": [
+    {
+      "id": "single_a_10",
+      "image": "captures/query/a-10.jpg",
+      "source_type": "real_capture",
+      "arrangement": "single_many_10",
+      "yolo_detections": [],
+      "ground_truth": {"products": ["toi_phan_rang"], "expected": "single"}
+    },
+    {
+      "id": "separated_ab",
+      "image": "captures/query/ab-separated.jpg",
+      "source_type": "real_capture",
+      "arrangement": "two_separated_groups",
+      "yolo_detections": [],
+      "ground_truth": {"products": ["toi_phan_rang", "ot_moi"], "expected": "multi_class"}
+    },
+    {
+      "id": "interleaved_ab",
+      "image": "captures/query/ab-interleaved.jpg",
+      "source_type": "real_capture",
+      "arrangement": "10_a_15_b_interleaved",
+      "yolo_detections": [],
+      "ground_truth": {"products": ["toi_phan_rang", "ot_moi"], "expected": "multi_class"}
+    },
+    {
+      "id": "touching_ab",
+      "image": "captures/query/ab-touching.jpg",
+      "source_type": "real_capture",
+      "arrangement": "single_connected_foreground",
+      "yolo_detections": [],
+      "ground_truth": {"products": ["toi_phan_rang", "ot_moi"], "expected": "multi_class"}
+    },
+    {
+      "id": "occluded_ab",
+      "image": "captures/query/ab-occluded.jpg",
+      "source_type": "real_capture",
+      "arrangement": "visually_unresolvable_heavy_overlap",
+      "yolo_detections": [],
+      "ground_truth": {"products": ["toi_phan_rang", "ot_moi"], "expected": "uncertain_mixture"}
+    },
+    {
+      "id": "single_a_20",
+      "image": "captures/query/a-20.jpg",
+      "source_type": "real_capture",
+      "arrangement": "single_many_20",
+      "yolo_detections": [],
+      "ground_truth": {"products": ["toi_phan_rang"], "expected": "single"}
+    },
+    {
+      "id": "single_b_15",
+      "image": "captures/query/b-15.jpg",
+      "source_type": "real_capture",
+      "arrangement": "single_many_15",
+      "yolo_detections": [],
+      "ground_truth": {"products": ["ot_moi"], "expected": "single"}
+    },
+    {
+      "id": "blurred_ab",
+      "image": "captures/query/ab-blurred.jpg",
+      "source_type": "real_capture",
+      "arrangement": "blurred_mixture",
+      "yolo_detections": [],
+      "ground_truth": {"products": ["toi_phan_rang", "ot_moi"], "expected": "uncertain_mixture"}
+    }
+  ]
+}

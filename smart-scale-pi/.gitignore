@@ -1,0 +1,55 @@
+# Credentials and runtime state
+.env
+.env.*
+!.env.example
+data/
+backups/
+**/private/
+.aws/
+.codex/
+.agents/
+.vscode/
+*.pem
+*.key
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.dump
+*.log
+*.jsonl
+*.sql.gz
+# Environment/generated output
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.camera-session.lock
+images/
+product_images/cache/
+calibration/
+learned_samples/
+mixture_debug/
+test_images/
+tests/mixture_images/captures/
+tests/mixture_images/manifest.local.json
+**/profile/
+**/browser-profile/
+**/chromium-profile/
+# Models are provisioned separately after rights review, including private repos
+models/
+legacy_models/
+*.pt
+*.onnx
+*.tflite
+*.h5
+*.ncnn.bin
+*.ncnn.param
+# Operator export/audit outputs stay outside source
+*.tar.gz
+*.zip
+EXPORT_MANIFEST.json
+EXPORT_REPORT.md
+SECRET_SCAN_REPORT.json
+SOURCE_FILE_HASHES.json
+.DS_Store

@@ -1,0 +1,71 @@
+{
+  "synthetic": true,
+  "provenance": "Newly authored from source validators and tests; no private capture read",
+  "calls": [
+    {
+      "label": "create_order",
+      "response": {
+        "id": 1,
+        "order_code": "SS-00000000000000000000000000000000",
+        "client_order_uuid": "00000000-0000-4000-8000-000000000001",
+        "session_id": "00000000-0000-4000-8000-000000000002",
+        "device_id": null,
+        "status": "recorded",
+        "payment_status": "unpaid",
+        "payment_method": null,
+        "payment_code": null,
+        "qr_url": null,
+        "expires_at": null,
+        "paid_at": null,
+        "payment_amount": 15000,
+        "total_amount_vnd": 15000,
+        "total_weight_g": 1500,
+        "items": [
+          {
+            "product_id": 18,
+            "weight_g": 1500,
+            "price_per_kg_snapshot": 10000,
+            "line_total_vnd": 15000,
+            "additions_count": 1
+          }
+        ]
+      }
+    },
+    {
+      "label": "create_qr",
+      "response": {
+        "id": 2,
+        "order_id": 1,
+        "order_code": "SS-00000000000000000000000000000000",
+        "client_order_uuid": "00000000-0000-4000-8000-000000000001",
+        "request_id": "00000000-0000-4000-8000-000000000003",
+        "total_amount_vnd": 15000,
+        "payment_amount": 15000,
+        "payment_status": "pending",
+        "payment_method": "qr",
+        "payment_code": "SS000000000000000000000000",
+        "qr_url": "https://qr.example.invalid/synthetic?bank=icb&acc=SYNTHETIC_ONLY&amount=15000&des=SEVQR%20SS000000000000000000000000",
+        "expires_at": "2099-12-30T00:23:05Z",
+        "paid_at": null
+      }
+    },
+    {
+      "label": "confirm_cash",
+      "response": {
+        "id": 2,
+        "order_id": 1,
+        "order_code": "SS-00000000000000000000000000000000",
+        "client_order_uuid": "00000000-0000-4000-8000-000000000001",
+        "request_id": "00000000-0000-4000-8000-000000000003",
+        "total_amount_vnd": 15000,
+        "payment_amount": 15000,
+        "payment_status": "paid",
+        "payment_method": "cash",
+        "payment_code": null,
+        "qr_url": null,
+        "expires_at": null,
+        "paid_at": "2030-01-01T00:00:00Z"
+      }
+    }
+  ]
+}

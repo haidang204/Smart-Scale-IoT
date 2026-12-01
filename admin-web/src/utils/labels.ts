@@ -1,0 +1,6 @@
+import type { Order, OrderStatus, PaymentStatus } from '../types'
+export const aiNames: Record<string, string> = { banana: 'Chuối', carrot: 'Cà rốt', chilli: 'Ớt', cucumber: 'Dưa leo', mango: 'Xoài', tomato: 'Cà chua' }
+export const orderLabels: Record<OrderStatus, string> = { recorded: 'Đã ghi nhận', confirmed: 'Đã xác nhận bán', cancelled: 'Đã hủy đơn' }
+export const paymentLabels: Record<PaymentStatus, string> = { unpaid: 'Chưa thanh toán', pending: 'Chờ chuyển khoản', paid: 'Đã thanh toán', expired: 'Hết hạn thanh toán', cancelled: 'Đã hủy thanh toán', needs_review: 'Cần đối soát' }
+export const methodLabel = (method: Order['payment_method']) => method === 'cash' ? 'Tiền mặt' : method === 'qr' ? 'QR' : 'Chưa xác định'
+export const outcomeLabels: Record<string, string> = { matched: 'Đã khớp thanh toán', outgoing: 'Tiền ra', underpaid: 'Chuyển thiếu', overpaid: 'Chuyển thừa', wrong_account: 'Sai tài khoản nhận', unknown_code: 'Không khớp đơn', ambiguous_code: 'Nhiều mã hoặc mã mâu thuẫn', double_payment: 'Nhận thêm tiền', after_cancellation: 'Nhận tiền sau hủy', after_expiry: 'Nhận tiền sau hết hạn', invalid_bank_date: 'Thời gian cần kiểm tra', invalid_state: 'Trạng thái cần kiểm tra', snapshot_mismatch: 'Tổng tiền không khớp' }

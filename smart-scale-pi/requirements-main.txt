@@ -1,0 +1,3 @@
+# Proposed direct dependencies from source + historical environment; NOT clean-install certified.
+# Picamera2/libcamera/numpy/Pillow/PyYAML provided by matching Pi OS packages.
+pyserial==3.5

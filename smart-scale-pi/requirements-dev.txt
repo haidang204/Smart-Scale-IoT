@@ -1,0 +1,4 @@
+# Proposed isolated test dependencies; no full-regression/fresh-install claim.
+# Use main Pi OS numpy/Pillow/PyYAML via --system-site-packages.
+pytest==9.1.1
+# Optional research/real-model tests require separate dependencies and assets.
